@@ -82,6 +82,9 @@ export function LoginPage() {
           <GoogleIcon />
           Continue with Google
         </button>
+        <p className="text-[11px] text-ink-muted text-center -mt-2">
+          If Google redirect is blocked on your network, use Email &amp; Password below.
+        </p>
 
         <div className="flex items-center gap-3 text-[11px] text-ink-muted">
           <span className="flex-1 h-px bg-line" />
@@ -175,6 +178,8 @@ export function SignupPage() {
       }
       if (data.session) {
         navigate('/profile', { replace: true });
+      } else if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        setError('An account with this email already exists. Please sign in instead.');
       } else {
         setSubmitted(true);
       }
@@ -230,6 +235,9 @@ export function SignupPage() {
               <GoogleIcon />
               Continue with Google
             </button>
+            <p className="text-[11px] text-ink-muted text-center -mt-2">
+              Email &amp; Password works on every network, even if Google OAuth is blocked.
+            </p>
 
             <div className="flex items-center gap-3 text-[11px] text-ink-muted">
               <span className="flex-1 h-px bg-line" />

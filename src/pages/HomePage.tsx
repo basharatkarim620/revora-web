@@ -16,6 +16,7 @@ import { ENV } from '../lib/env';
 import type { HomeBanner, Tournament } from '../types/database';
 import {
   getSafeExternalHref,
+  getSafeImageUrl,
   isCancelledStatus,
   matchesModeFilter,
   type ModeCategory,
@@ -191,7 +192,7 @@ export function HomePage() {
           <div className="rounded-card border border-line bg-surface overflow-hidden">
             <div className="relative w-full aspect-[16/9] sm:aspect-[16/7] max-h-[420px] bg-canvas flex items-center justify-center">
               <img
-                src={activeBanner.image_url}
+                src={getSafeImageUrl(activeBanner.image_url) || activeBanner.image_url}
                 alt={activeBanner.title}
                 className="w-full h-full object-contain bg-canvas"
               />

@@ -23,6 +23,7 @@ import {
   formatINR,
   formatINRFromPaise,
   getErrorMessage,
+  getSafeImageUrl,
   sanitizeFileName,
 } from '../lib/format';
 import { StatusBadge } from '../components/StatusBadge';
@@ -494,7 +495,7 @@ export function WalletPage() {
               {settings.admin_qr_code_url && (
                 <div className="flex justify-center">
                   <img
-                    src={settings.admin_qr_code_url}
+                    src={getSafeImageUrl(settings.admin_qr_code_url) || settings.admin_qr_code_url}
                     alt="Revora UPI payment QR code"
                     className="w-40 h-40 object-contain rounded-control bg-white p-1.5"
                   />

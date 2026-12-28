@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Calendar, Users, ArrowRight } from 'lucide-react';
 import type { Tournament } from '../types/database';
-import { formatAC, formatDateTime, getModeLabel, getSafeExternalHref } from '../lib/format';
+import { formatAC, formatDateTime, getModeLabel, getSafeImageUrl } from '../lib/format';
 import { StatusBadge } from './StatusBadge';
 import { RevoraLogo } from './RevoraLogo';
 
@@ -18,7 +18,7 @@ export function TournamentCard({ tournament, isRegistered = false }: TournamentC
   const isOpen = tournament.status === 'REGISTRATION_OPEN' && slotsLeft > 0;
   const isFree = (tournament.entry_fee_ac ?? 0) <= 0;
 
-  const safeBanner = getSafeExternalHref(tournament.banner_url);
+  const safeBanner = getSafeImageUrl(tournament.banner_url);
   return (
     <Link
       to={`/tournaments/${tournament.id}`}

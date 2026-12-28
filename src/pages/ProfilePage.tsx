@@ -15,6 +15,7 @@ import type { Registration, UserNotification } from '../types/database';
 import {
   formatDateTime,
   getErrorMessage,
+  getSafeImageUrl,
   isCancelledStatus,
   sanitizeFileName,
 } from '../lib/format';
@@ -213,7 +214,7 @@ export function ProfilePage() {
           <div className="relative w-16 h-16 rounded-card bg-elevated border border-line overflow-hidden shrink-0 flex items-center justify-center">
             {profile?.avatar_url ? (
               <img
-                src={profile.avatar_url}
+                src={getSafeImageUrl(profile.avatar_url) || profile.avatar_url}
                 alt={profile.full_name || profile.username || 'Player avatar'}
                 className="w-full h-full object-cover"
               />

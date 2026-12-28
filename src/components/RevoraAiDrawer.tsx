@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Bot, Send, X, RotateCcw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ENV } from '../lib/env';
+import { SUPABASE_API_BASE } from '../lib/supabase';
 
 interface ChatMessage {
   id: string;
@@ -67,7 +68,7 @@ export function RevoraAiDrawer({ open, onClose }: RevoraAiDrawerProps) {
 
     try {
       const response = await fetch(
-        `${ENV.SUPABASE_URL}/functions/v1/revora-ai-assistant`,
+        `${SUPABASE_API_BASE}/functions/v1/revora-ai-assistant`,
         {
           method: 'POST',
           headers: {

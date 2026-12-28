@@ -10,7 +10,7 @@ import {
   Send,
   Users,
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { SUPABASE_API_BASE, supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { ENV } from '../lib/env';
 import type {
@@ -315,7 +315,7 @@ export function ChatPage() {
     setAiMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', content: question }]);
     setAiLoading(true);
     try {
-      const res = await fetch(`${ENV.SUPABASE_URL}/functions/v1/revora-ai-assistant`, {
+      const res = await fetch(`${SUPABASE_API_BASE}/functions/v1/revora-ai-assistant`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

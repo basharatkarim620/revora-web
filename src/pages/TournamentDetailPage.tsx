@@ -27,7 +27,7 @@ import {
   formatDateTime,
   getErrorMessage,
   getModeLabel,
-  getSafeExternalHref,
+  getSafeImageUrl,
   isCancelledStatus,
 } from '../lib/format';
 import { StatusBadge } from '../components/StatusBadge';
@@ -282,9 +282,9 @@ export function TournamentDetailPage() {
           {/* Banner Card */}
           <div className="revora-card overflow-hidden">
             <div className="relative aspect-[16/8] bg-elevated border-b border-line">
-              {getSafeExternalHref(tournament.banner_url) ? (
+              {getSafeImageUrl(tournament.banner_url) ? (
                 <img
-                  src={getSafeExternalHref(tournament.banner_url)!}
+                  src={getSafeImageUrl(tournament.banner_url)!}
                   alt={tournament.title}
                   className="w-full h-full object-cover object-center"
                 />

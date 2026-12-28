@@ -21,7 +21,7 @@ import type {
   TeamJoinRequest,
   TeamMember,
 } from '../types/database';
-import { getErrorMessage, getSafeExternalHref } from '../lib/format';
+import { getErrorMessage, getSafeImageUrl } from '../lib/format';
 import { StatusBadge } from '../components/StatusBadge';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState, ErrorBanner } from '../components/EmptyState';
@@ -585,7 +585,7 @@ export function SquadsPage() {
               const alreadyRequested = joinRequests.some(
                 (r) => r.team_id === team.id && r.player_id === user?.id && r.status === 'PENDING'
               );
-              const logo = getSafeExternalHref(team.logo_url);
+              const logo = getSafeImageUrl(team.logo_url);
 
               return (
                 <div key={team.id} className="revora-card p-4 flex flex-col gap-3">
@@ -693,7 +693,7 @@ export function SquadsPage() {
               const prof = profiles[post.player_id];
               const isSelf = post.player_id === user.id;
               const fr = getFriendStatus(post.player_id);
-              const avatar = getSafeExternalHref(prof?.avatar_url);
+              const avatar = getSafeImageUrl(prof?.avatar_url);
 
               return (
                 <div key={post.id} className="revora-card p-4 flex flex-col gap-3">

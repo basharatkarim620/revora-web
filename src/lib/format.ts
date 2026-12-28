@@ -162,6 +162,35 @@ export function getSafeExternalHref(value: string | null | undefined): string | 
   return null;
 }
 
+const SUPABASE_PUBLIC_STORAGE_PREFIX =
+  'https://soqgylafkwrrvlvuwbhw.supabase.co/storage/v1/object/public/';
+
+/**
+ * Validates external image URLs and routes public Supabase Storage images
+ * through the same-origin /supabase proxy on Cloudflare so images load even
+ * when an ISP blocks *.supabase.co DNS.
+ */
+export function getSafeImageUrl(value: string | null | undefined): string | null {
+  const safe = getSafeExternalHref(value);
+  if (!safe) return null;
+  if (
+    typeof window !== 'undefined' &&
+    safe.startsWith(SUPABASE_PUBLIC_STORAGE_PREFIX)
+  ) {
+    const host = window.location.hostname.toLowerCase();
+    const isHostedOnRevora =
+      host === 'revoraesports.site' ||
+      host === 'www.revoraesports.site' ||
+      host.endsWith('.workers.dev');
+    if (isHostedOnRevora) {
+      return `${window.location.origin}/supabase/storage/v1/object/public/${safe.slice(
+        SUPABASE_PUBLIC_STORAGE_PREFIX.length
+      )}`;
+    }
+  }
+  return safe;
+}
+
 export function sanitizeFileName(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80) || 'file';
 }
