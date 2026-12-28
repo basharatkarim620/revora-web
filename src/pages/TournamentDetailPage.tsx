@@ -28,6 +28,7 @@ import {
   getErrorMessage,
   getModeLabel,
   getSafeExternalHref,
+  isCancelledStatus,
 } from '../lib/format';
 import { StatusBadge } from '../components/StatusBadge';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -86,8 +87,8 @@ export function TournamentDetailPage() {
       ]);
 
       if (tRes.error) throw tRes.error;
-      if (!tRes.data) {
-        setError('Tournament not found.');
+      if (!tRes.data || isCancelledStatus((tRes.data as Tournament).status)) {
+        setError('This tournament is unavailable.');
         setTournament(null);
       } else {
         setTournament(tRes.data as Tournament);

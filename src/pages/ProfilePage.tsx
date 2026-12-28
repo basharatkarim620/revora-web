@@ -15,6 +15,7 @@ import type { Registration, UserNotification } from '../types/database';
 import {
   formatDateTime,
   getErrorMessage,
+  isCancelledStatus,
   sanitizeFileName,
 } from '../lib/format';
 import { StatusBadge } from '../components/StatusBadge';
@@ -85,7 +86,11 @@ export function ProfilePage() {
     ]);
 
     if (!regRes.error && regRes.data) {
-      setRegistrations(regRes.data as Registration[]);
+      setRegistrations(
+        (regRes.data as Registration[]).filter(
+          (r) => !isCancelledStatus(r.tournaments?.status)
+        )
+      );
     }
     if (!notifRes.error && notifRes.data) {
       setNotifications(notifRes.data as UserNotification[]);

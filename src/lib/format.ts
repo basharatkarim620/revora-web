@@ -72,6 +72,11 @@ export function matchesModeFilter(t: Tournament, filter: ModeCategory): boolean 
   return true;
 }
 
+export function isCancelledStatus(status: string | null | undefined): boolean {
+  const s = (status || '').trim().toUpperCase();
+  return s === 'CANCELLED' || s === 'CANCELED';
+}
+
 export function getStatusMeta(status: string | null | undefined): {
   label: string;
   dotClass: string;

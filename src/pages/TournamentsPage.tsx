@@ -3,12 +3,12 @@ import { Search, Trophy } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import type { Tournament } from '../types/database';
-import { matchesModeFilter, type ModeCategory } from '../lib/format';
+import { isCancelledStatus, matchesModeFilter, type ModeCategory } from '../lib/format';
 import { TournamentCard } from '../components/TournamentCard';
 import { CardSkeletonGrid } from '../components/LoadingSkeleton';
 import { EmptyState, ErrorBanner } from '../components/EmptyState';
 
-type StatusFilter = 'ACTIVE' | 'ALL' | 'COMPLETED' | 'CANCELLED' | 'MINE';
+type StatusFilter = 'ACTIVE' | 'ALL' | 'COMPLETED' | 'MINE';
 
 const MODE_OPTIONS: { key: ModeCategory; label: string }[] = [
   { key: 'ALL', label: 'All' },
@@ -21,7 +21,6 @@ const STATUS_OPTIONS: { key: StatusFilter; label: string }[] = [
   { key: 'ACTIVE', label: 'Open & Upcoming' },
   { key: 'ALL', label: 'All' },
   { key: 'COMPLETED', label: 'Completed' },
-  { key: 'CANCELLED', label: 'Cancelled' },
   { key: 'MINE', label: 'My Matches' },
 ];
 
@@ -42,6 +41,7 @@ export function TournamentsPage() {
       const { data, error: fetchErr } = await supabase
         .from('tournaments_public')
         .select('*')
+        .not('status', 'in', '(CANCELLED,CANCELED)')
         .order('start_time', { ascending: false })
         .limit(100);
 
@@ -51,12 +51,13 @@ export function TournamentsPage() {
           .select(
             'id,title,game_mode,map,match_type,entry_fee_ac,prize_pool_ac,per_kill_ac,max_slots,registered_slots,status,start_time,room_released,rules,banner_url,reward_notes,created_at,updated_at,organizer_id,format'
           )
+          .not('status', 'in', '(CANCELLED,CANCELED)')
           .order('start_time', { ascending: false })
           .limit(100);
         if (fb.error) throw fb.error;
-        setTournaments((fb.data || []) as Tournament[]);
+        setTournaments(((fb.data || []) as Tournament[]).filter((t) => !isCancelledStatus(t.status)));
       } else {
-        setTournaments((data || []) as Tournament[]);
+        setTournaments(((data || []) as Tournament[]).filter((t) => !isCancelledStatus(t.status)));
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load tournaments.');
@@ -97,13 +98,12 @@ export function TournamentsPage() {
 
     return tournaments
       .filter((t) => {
+        if (isCancelledStatus(t.status)) return false;
         if (!matchesModeFilter(t, modeFilter)) return false;
         if (statusFilter === 'ACTIVE') {
           if (!['LIVE', 'REGISTRATION_OPEN', 'UPCOMING'].includes(t.status)) return false;
         } else if (statusFilter === 'COMPLETED') {
           if (t.status !== 'COMPLETED') return false;
-        } else if (statusFilter === 'CANCELLED') {
-          if (t.status !== 'CANCELLED') return false;
         } else if (statusFilter === 'MINE') {
           if (!registeredIds.has(t.id)) return false;
         }

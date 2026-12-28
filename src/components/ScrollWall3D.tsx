@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { HomeBanner, Tournament } from '../types/database';
-import { formatAC, getModeLabel, getSafeExternalHref } from '../lib/format';
+import { formatAC, getModeLabel, getSafeExternalHref, isCancelledStatus } from '../lib/format';
 import { StatusBadge } from './StatusBadge';
 
 interface ScrollWallTile {
@@ -36,6 +36,7 @@ export function ScrollWall3D({ tournaments, banners }: ScrollWall3DProps) {
     const items: ScrollWallTile[] = [];
 
     for (const t of tournaments) {
+      if (isCancelledStatus(t.status)) continue;
       const safeImg = getSafeExternalHref(t.banner_url);
       if (!safeImg) continue;
       items.push({

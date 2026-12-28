@@ -16,6 +16,7 @@ import { ENV } from '../lib/env';
 import type { HomeBanner, Tournament } from '../types/database';
 import {
   getSafeExternalHref,
+  isCancelledStatus,
   matchesModeFilter,
   type ModeCategory,
 } from '../lib/format';
@@ -55,7 +56,7 @@ export function HomePage() {
         supabase
           .from('tournaments_public')
           .select('*')
-          .neq('status', 'CANCELLED')
+          .not('status', 'in', '(CANCELLED,CANCELED)')
           .order('start_time', { ascending: false })
           .limit(24),
       ]);
@@ -71,13 +72,13 @@ export function HomePage() {
           .select(
             'id,title,game_mode,map,match_type,entry_fee_ac,prize_pool_ac,per_kill_ac,max_slots,registered_slots,status,start_time,room_released,rules,banner_url,reward_notes,created_at,updated_at,organizer_id,format'
           )
-          .neq('status', 'CANCELLED')
+          .not('status', 'in', '(CANCELLED,CANCELED)')
           .order('start_time', { ascending: false })
           .limit(24);
         if (fallbackRes.error) throw fallbackRes.error;
-        setTournaments((fallbackRes.data || []) as Tournament[]);
+        setTournaments(((fallbackRes.data || []) as Tournament[]).filter((t) => !isCancelledStatus(t.status)));
       } else {
-        setTournaments((tournRes.data || []) as Tournament[]);
+        setTournaments(((tournRes.data || []) as Tournament[]).filter((t) => !isCancelledStatus(t.status)));
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load Revora data.');
@@ -132,7 +133,7 @@ export function HomePage() {
       }
     };
     return tournaments
-      .filter((t) => matchesModeFilter(t, modeFilter))
+      .filter((t) => !isCancelledStatus(t.status) && matchesModeFilter(t, modeFilter))
       .sort((a, b) => rank(a.status) - rank(b.status))
       .slice(0, 6);
   }, [tournaments, modeFilter]);
@@ -165,20 +166,17 @@ export function HomePage() {
               Browse tournaments
               <ArrowRight className="w-4 h-4" />
             </Link>
-            {ENV.APK_DOWNLOAD_URL ? (
+            {ENV.APK_DOWNLOAD_URL && (
               <a
                 href={ENV.APK_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                download
                 className="revora-btn-secondary"
               >
                 <Download className="w-4 h-4" />
-                Download Android App
+                Revora App
               </a>
-            ) : (
-              <Link to="/championships" className="revora-btn-secondary">
-                Championships
-              </Link>
             )}
           </div>
         </div>

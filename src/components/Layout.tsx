@@ -75,10 +75,11 @@ export function Layout() {
                 href={ENV.APK_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors"
+                download
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5" />
-                Android App
+                Revora App
               </a>
             )}
 
@@ -140,6 +141,18 @@ export function Layout() {
             </p>
           </div>
           <nav aria-label="Legal and support" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {ENV.APK_DOWNLOAD_URL && (
+              <a
+                href={ENV.APK_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-hover transition-colors font-medium"
+              >
+                <Download className="w-3 h-3" />
+                Revora App
+              </a>
+            )}
             {LEGAL_LINKS.map((item) => (
               <Link
                 key={item.to}
