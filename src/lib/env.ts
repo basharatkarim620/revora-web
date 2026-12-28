@@ -4,7 +4,7 @@ const rawApkUrl = (import.meta.env.VITE_APK_DOWNLOAD_URL || '').trim();
 const rawAdsEnabled = (import.meta.env.VITE_ADS_ENABLED || '').trim().toLowerCase();
 
 const DEFAULT_APK_URL =
-  'https://github.com/basharatkarim620/revora-web/releases/download/v1.2.6/Revora-v1.2.6-release.apk';
+  'https://github.com/basharatkarim620/revora-web/releases/download/v1.2.7/Revora-v1.2.7.apk';
 
 export const ENV = {
   SUPABASE_URL: rawUrl,

@@ -3,7 +3,8 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   Home,
   Trophy,
-  Award,
+  Users,
+  MessageSquare,
   Wallet,
   User,
   Download,
@@ -17,15 +18,27 @@ import { useAuth } from '../context/AuthContext';
 import { ENV } from '../lib/env';
 import { formatAC } from '../lib/format';
 
-const NAV_ITEMS = [
-  { to: '/', label: 'Home', mobileLabel: 'Home', icon: Home, end: true },
-  { to: '/tournaments', label: 'Tournaments', mobileLabel: 'Matches', icon: Trophy, end: false },
-  { to: '/championships', label: 'Championships', mobileLabel: 'Champs', icon: Award, end: false },
-  { to: '/wallet', label: 'Wallet', mobileLabel: 'Wallet', icon: Wallet, end: false },
-  { to: '/profile', label: 'Profile', mobileLabel: 'Profile', icon: User, end: false },
+const DESKTOP_NAV = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/tournaments', label: 'Matches', end: false },
+  { to: '/squads', label: 'Squads', end: false },
+  { to: '/chat', label: 'Chat', end: false },
+  { to: '/rankings', label: 'Rankings', end: false },
+  { to: '/wallet', label: 'Wallet', end: false },
+  { to: '/profile', label: 'Profile', end: false },
 ];
 
-const LEGAL_LINKS = [
+const MOBILE_NAV = [
+  { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/tournaments', label: 'Matches', icon: Trophy, end: false },
+  { to: '/squads', label: 'Squads', icon: Users, end: false },
+  { to: '/chat', label: 'Chat', icon: MessageSquare, end: false },
+  { to: '/profile', label: 'Profile', icon: User, end: false },
+];
+
+const FOOTER_LINKS = [
+  { to: '/championships', label: 'Championships' },
+  { to: '/rankings', label: 'Rankings' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
   { to: '/privacy-policy', label: 'Privacy Policy' },
@@ -44,13 +57,13 @@ export function Layout() {
       {/* Desktop & Mobile Top Header */}
       <header className="sticky top-0 z-40 h-14 bg-canvas/95 backdrop-blur-sm border-b border-line">
         <div className="max-w-shell mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-4 lg:gap-6 shrink-0">
+          <div className="flex items-center gap-4 lg:gap-5 shrink-0">
             <Link to="/" className="shrink-0" aria-label="Revora Esports Home">
               <RevoraLogo size={26} />
             </Link>
 
             <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-0.5 lg:gap-1 shrink-0">
-              {NAV_ITEMS.map(({ to, label, end }) => (
+              {DESKTOP_NAV.map(({ to, label, end }) => (
                 <NavLink
                   key={to}
                   to={to}
@@ -69,18 +82,18 @@ export function Layout() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {ENV.APK_DOWNLOAD_URL && (
               <a
                 href={ENV.APK_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                title="Download Revora Android App"
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap shrink-0"
+                title="Download Revora Android App v1.2.7"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap shrink-0"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden lg:inline">Revora App</span>
+                <span className="hidden xl:inline">Revora App</span>
               </a>
             )}
 
@@ -88,20 +101,20 @@ export function Layout() {
               type="button"
               onClick={() => setAiOpen(true)}
               aria-label="Open Revora AI"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap shrink-0"
+              title="Revora AI"
+              className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap shrink-0"
             >
               <Bot className="w-3.5 h-3.5 text-accent shrink-0" />
-              <span className="hidden xl:inline">Revora AI</span>
             </button>
 
             {user ? (
               <>
                 <Link
                   to="/wallet"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink bg-surface border border-line hover:border-line-strong rounded-control tabular-nums whitespace-nowrap shrink-0 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink bg-surface border border-line hover:border-line-strong rounded-control tabular-nums whitespace-nowrap shrink-0 transition-colors"
                 >
                   <Wallet className="w-3.5 h-3.5 text-ink-muted shrink-0" />
-                  {formatAC(balance)}
+                  <span className="hidden sm:inline">{formatAC(balance)}</span>
                 </Link>
                 <NotificationsPopover />
               </>
@@ -134,17 +147,17 @@ export function Layout() {
         <Outlet />
       </main>
 
-      {/* Clean Footer with AdSense-ready Legal Pages */}
+      {/* Clean Footer with Links & Legal Pages */}
       <footer className="border-t border-line bg-canvas pb-20 md:pb-0">
         <div className="max-w-shell mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <RevoraLogo size={22} />
             <p className="text-xs text-ink-muted">
-              Competitive Free Fire tournaments, scrims & verified championships.
+              Competitive Free Fire tournaments, squads & verified championships.
               1 AC = ₹1 INR.
             </p>
           </div>
-          <nav aria-label="Legal and support" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {ENV.APK_DOWNLOAD_URL && (
               <a
                 href={ENV.APK_DOWNLOAD_URL}
@@ -157,7 +170,7 @@ export function Layout() {
                 Revora App
               </a>
             )}
-            {LEGAL_LINKS.map((item) => (
+            {FOOTER_LINKS.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -170,13 +183,13 @@ export function Layout() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation (mirrors Revora Android app) */}
+      {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-sm border-t border-line safe-bottom"
       >
         <div className="grid grid-cols-5 h-16">
-          {NAV_ITEMS.map(({ to, mobileLabel, icon: Icon, end }) => (
+          {MOBILE_NAV.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
@@ -188,7 +201,7 @@ export function Layout() {
               }
             >
               <Icon className="w-[19px] h-[19px]" />
-              <span className="truncate max-w-full px-1">{mobileLabel}</span>
+              <span className="truncate max-w-full px-1">{label}</span>
             </NavLink>
           ))}
         </div>

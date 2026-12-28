@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Search, Trophy } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -122,7 +123,10 @@ export function TournamentsPage() {
         <div>
           <h1 className="text-2xl font-semibold text-ink">Tournaments</h1>
           <p className="mt-1 text-sm text-ink-secondary">
-            Browse Free Fire lobbies across Battle Royale, Clash Squad, and Lone Wolf.
+            Browse Free Fire lobbies across Battle Royale, Clash Squad, and Lone Wolf.{' '}
+            <Link to="/championships" className="text-accent hover:underline">
+              View Championships
+            </Link>
           </p>
         </div>
         <div className="relative w-full sm:w-72">

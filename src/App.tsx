@@ -7,6 +7,9 @@ import { TournamentDetailPage } from './pages/TournamentDetailPage';
 import { ChampionshipsPage } from './pages/ChampionshipsPage';
 import { WalletPage } from './pages/WalletPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { SquadsPage } from './pages/SquadsPage';
+import { ChatPage } from './pages/ChatPage';
+import { RankingsPage } from './pages/RankingsPage';
 import { AuthCallbackPage, LoginPage, SignupPage } from './pages/AuthPages';
 import {
   AboutPage,
@@ -26,6 +29,9 @@ export default function App() {
             <Route path="/tournaments" element={<TournamentsPage />} />
             <Route path="/tournaments/:id" element={<TournamentDetailPage />} />
             <Route path="/championships" element={<ChampionshipsPage />} />
+            <Route path="/squads" element={<SquadsPage />} />
+            <Route path="/chat" element={<ChatPage />} />
+            <Route path="/rankings" element={<RankingsPage />} />
             <Route path="/wallet" element={<WalletPage />} />
             <Route path="/profile" element={<ProfilePage />} />
 

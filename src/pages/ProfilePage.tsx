@@ -264,6 +264,22 @@ export function ProfilePage() {
         </button>
       </div>
 
+      {/* Quick Links */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <Link to="/wallet" className="revora-card p-3.5 text-center text-xs font-medium text-ink hover:border-line-strong transition-colors">
+          Wallet & Ledger
+        </Link>
+        <Link to="/championships" className="revora-card p-3.5 text-center text-xs font-medium text-ink hover:border-line-strong transition-colors">
+          Championships
+        </Link>
+        <Link to="/rankings" className="revora-card p-3.5 text-center text-xs font-medium text-ink hover:border-line-strong transition-colors">
+          Rankings & Missions
+        </Link>
+        <Link to="/chat?tab=support" className="revora-card p-3.5 text-center text-xs font-medium text-ink hover:border-line-strong transition-colors">
+          Support Tickets
+        </Link>
+      </div>
+
       {/* Career Stats */}
       <div className="grid grid-cols-3 gap-3 sm:gap-4">
         <div className="revora-card p-4">

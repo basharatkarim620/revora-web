@@ -40,7 +40,8 @@ npm run build
 - Build output directory: `dist`
 - SPA fallback is configured in `public/_redirects` (`/* /index.html 200`).
 - Security headers (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy) are configured in `public/_headers`.
-- Default Android app download points to GitHub Release `v1.2.6` (`VITE_APK_DOWNLOAD_URL` overrides it).
+- Default Android app download points to GitHub Release `v1.2.7` (`VITE_APK_DOWNLOAD_URL` overrides it).
+- Live domain: `https://revoraesports.site` (Cloudflare Workers Static Assets + SSL).
 - Cancelled matches (`CANCELLED` / `CANCELED`) are excluded from all public views and listings.
 
 ## Backend Rules

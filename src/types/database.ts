@@ -232,10 +232,179 @@ export interface Team {
   tag: string;
   logo_url: string;
   leader_user_id: string;
+  description?: string;
   game_mode: string;
   team_type: string;
   max_members: number;
   recruitment_status: string;
+  created_at?: string;
+}
+
+export interface TeamMember {
+  id: string;
+  team_id: string;
+  user_id: string;
+  role: string;
+  gameplay_role: string;
+  joined_at: string;
+}
+
+export interface SquadRecruitmentPost {
+  id: string;
+  team_id: string;
+  leader_user_id: string;
+  game_mode: string;
+  team_type: string;
+  description: string;
+  required_roles: string[];
+  is_open: boolean;
+  role_slots: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TeamJoinRequest {
+  id: string;
+  team_id: string;
+  player_id: string;
+  requested_role: string;
+  message: string;
+  status: string;
+  reviewed_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PlayerAvailabilityPost {
+  id: string;
+  player_id: string;
+  preferred_mode: string;
+  preferred_role: string;
+  play_style: string;
+  availability: string;
+  description: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TeamInvitation {
+  id: string;
+  team_id: string;
+  player_id: string;
+  invited_by: string | null;
+  message: string;
+  status: string;
+  responded_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FriendRequest {
+  id: string;
+  sender_id: string;
+  recipient_id: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PublicPlayerProfile {
+  id: string;
+  username: string;
+  full_name: string;
+  free_fire_ign: string;
+  free_fire_uid: string;
+  team_name: string;
+  booyah_count: number;
+  total_matches: number;
+  total_kills: number;
+  avatar_url: string;
+  career_rp?: number;
+  seasonal_rp?: number;
+  current_rank?: string;
+  current_division?: string;
+}
+
+export type ChatChannelType = 'GLOBAL' | 'DIRECT' | 'TEAM' | 'SUPPORT' | 'TOURNAMENT';
+
+export interface ChatMessage {
+  id: string;
+  sender_id: string;
+  channel_type: ChatChannelType;
+  channel_id: string;
+  sender_name: string;
+  sender_role: string;
+  message: string;
+  participant_a_id: string | null;
+  participant_b_id: string | null;
+  image_url: string | null;
+  thumbnail_url: string | null;
+  created_at: string;
+}
+
+export interface SupportTicket {
+  id: string;
+  user_id: string;
+  subject: string;
+  category: string;
+  description: string;
+  status: string;
+  priority: string;
+  admin_reply: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface RankedSeason {
+  id: string;
+  season_key: string;
+  display_name: string;
+  name: string;
+  subtitle: string;
+  season_number: number;
+  starts_at: string;
+  ends_at: string;
+  is_active: boolean;
+  status: string;
+}
+
+export interface PlayerRankedProfile {
+  user_id: string;
+  career_rp: number;
+  seasonal_rp: number;
+  season_id: string;
+  current_rank: string;
+  current_division: string;
+  updated_at: string;
+}
+
+export interface Mission {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  category: string;
+  metric_type: string;
+  target_value: number;
+  reward_rp: number;
+  reward_title: string;
+  status: string;
+  expires_at: string | null;
+}
+
+export interface PlayerMissionProgress {
+  id: string;
+  user_id: string;
+  mission_id: string;
+  period_key: string;
+  current_value: number;
+  target_value_snapshot: number;
+  reward_rp_snapshot: number;
+  reward_title_snapshot: string;
+  status: string;
+  completed_at: string | null;
+  claimed_at: string | null;
 }
 
 export interface UserNotification {
