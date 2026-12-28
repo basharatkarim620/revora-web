@@ -43,20 +43,20 @@ export function Layout() {
     <div className="min-h-screen bg-canvas text-ink flex flex-col">
       {/* Desktop & Mobile Top Header */}
       <header className="sticky top-0 z-40 h-14 bg-canvas/95 backdrop-blur-sm border-b border-line">
-        <div className="max-w-shell mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6 min-w-0">
+        <div className="max-w-shell mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4 lg:gap-6 shrink-0">
             <Link to="/" className="shrink-0" aria-label="Revora Esports Home">
               <RevoraLogo size={26} />
             </Link>
 
-            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-0.5 lg:gap-1 shrink-0">
               {NAV_ITEMS.map(({ to, label, end }) => (
                 <NavLink
                   key={to}
                   to={to}
                   end={end}
                   className={({ isActive }) =>
-                    `px-3 py-1.5 text-sm font-medium rounded-control transition-colors ${
+                    `px-2.5 lg:px-3 py-1.5 text-[13px] lg:text-sm font-medium rounded-control whitespace-nowrap shrink-0 transition-colors ${
                       isActive
                         ? 'text-ink bg-elevated'
                         : 'text-ink-secondary hover:text-ink hover:bg-elevated/50'
@@ -69,17 +69,18 @@ export function Layout() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {ENV.APK_DOWNLOAD_URL && (
               <a
                 href={ENV.APK_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap"
+                title="Download Revora Android App"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap shrink-0"
               >
-                <Download className="w-3.5 h-3.5" />
-                Revora App
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden lg:inline">Revora App</span>
               </a>
             )}
 
@@ -87,25 +88,28 @@ export function Layout() {
               type="button"
               onClick={() => setAiOpen(true)}
               aria-label="Open Revora AI"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink bg-surface border border-line hover:border-line-strong rounded-control transition-colors whitespace-nowrap shrink-0"
             >
-              <Bot className="w-3.5 h-3.5 text-accent" />
-              <span className="hidden sm:inline">Revora AI</span>
+              <Bot className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span className="hidden xl:inline">Revora AI</span>
             </button>
 
             {user ? (
               <>
                 <Link
                   to="/wallet"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink bg-surface border border-line hover:border-line-strong rounded-control tabular-nums transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink bg-surface border border-line hover:border-line-strong rounded-control tabular-nums whitespace-nowrap shrink-0 transition-colors"
                 >
-                  <Wallet className="w-3.5 h-3.5 text-ink-muted" />
+                  <Wallet className="w-3.5 h-3.5 text-ink-muted shrink-0" />
                   {formatAC(balance)}
                 </Link>
                 <NotificationsPopover />
               </>
             ) : (
-              <Link to="/login" className="revora-btn-primary py-1.5 px-3 text-xs">
+              <Link
+                to="/login"
+                className="revora-btn-primary py-1.5 px-3 text-xs whitespace-nowrap shrink-0"
+              >
                 Sign in
               </Link>
             )}
