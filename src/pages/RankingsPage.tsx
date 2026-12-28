@@ -31,7 +31,7 @@ export function RankingsPage() {
     setLoading(true);
     setError('');
     try {
-      const [seasonRes, rankedRes, profRes, missionRes] = await Promise.all([
+      const [seasonRes, rankedRes, missionRes] = await Promise.all([
         supabase
           .from('ranked_seasons')
           .select('*')
@@ -45,10 +45,6 @@ export function RankingsPage() {
           .order('seasonal_rp', { ascending: false })
           .limit(50),
         supabase
-          .from('public_player_profiles')
-          .select('id,username,full_name,free_fire_ign,free_fire_uid,team_name,booyah_count,total_matches,total_kills,avatar_url')
-          .limit(200),
-        supabase
           .from('missions')
           .select('*')
           .order('category', { ascending: true })
@@ -57,20 +53,26 @@ export function RankingsPage() {
 
       if (!seasonRes.error && seasonRes.data) setSeason(seasonRes.data as RankedSeason);
       if (!rankedRes.error && rankedRes.data) setRanked(rankedRes.data as PlayerRankedProfile[]);
-      if (!profRes.error && profRes.data) {
-        const map: Record<string, PublicPlayerProfile> = {};
-        for (const p of profRes.data as PublicPlayerProfile[]) {
-          map[p.id] = p;
-        }
-        setProfiles(map);
-      }
       if (!missionRes.error && missionRes.data) setMissions(missionRes.data as Mission[]);
 
       if (user?.id) {
-        const progRes = await supabase
-          .from('player_mission_progress')
-          .select('*')
-          .eq('user_id', user.id);
+        const [profRes, progRes] = await Promise.all([
+          supabase
+            .from('public_player_profiles')
+            .select('id,username,full_name,free_fire_ign,free_fire_uid,team_name,booyah_count,total_matches,total_kills,avatar_url')
+            .limit(200),
+          supabase
+            .from('player_mission_progress')
+            .select('*')
+            .eq('user_id', user.id),
+        ]);
+        if (!profRes.error && profRes.data) {
+          const map: Record<string, PublicPlayerProfile> = {};
+          for (const p of profRes.data as PublicPlayerProfile[]) {
+            map[p.id] = p;
+          }
+          setProfiles(map);
+        }
         if (!progRes.error && progRes.data) {
           const pMap: Record<string, PlayerMissionProgress> = {};
           for (const pr of progRes.data as PlayerMissionProgress[]) {
@@ -78,6 +80,8 @@ export function RankingsPage() {
           }
           setProgress(pMap);
         }
+      } else {
+        setProfiles({});
       }
     } catch (err) {
       setError(getErrorMessage(err, 'Unable to load rankings.'));
